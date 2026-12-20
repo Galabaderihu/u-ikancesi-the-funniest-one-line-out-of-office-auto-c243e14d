@@ -20,6 +20,11 @@ def main() -> None:
     assert 1 <= len(LINE) <= 200, len(LINE)
     assert "\n" not in LINE
     assert LINE.startswith("Out of office"), LINE
+    # The joke's load-bearing facts, checked so an edit cannot
+    # quietly soften them: a named cover, a counted inbox, and
+    # the two-word invite that lands the consequence.
+    assert "Dana" in LINE and "214 unread emails" in LINE
+    assert LINE.endswith("titled 'Good luck.'")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
